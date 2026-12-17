@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber security journey</title>
+<meta name="claude:search" content="A 12-week study tracker for going from zero to a job-ready SOC analyst. Tick off each day's learning, lab and write-up, log hours and notes, and see progress per week against the schedule. Includes a curated list of free cyber security resources, a daily routine and study accelerators. Like a training log or study planner in a control-panel style.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#1f2327);--ink:light-dark(#0b0c0d,#eef1f3);--mut:light-dark(#4a535b,#a3adb5);--line:light-dark(#b9c2ca,#33393f);--trk:light-dark(#c3cbd2,#2b3035);--red:#e8251a;--alt:light-dark(#0b0c0d,#0e1012);--altink:#eef1f3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}h3{font-size:19px;font-weight:600}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-bottom:12px}
+.sub{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.sync{margin:14px 0 0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.sync.ok::before{background:#1f9d55}
+.hero{padding-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.readout{background:var(--card);border-radius:14px;padding:clamp(18px,2.4vw,28px)}
+.big{font-size:clamp(64px,9vw,104px);letter-spacing:-.02em}.big small{font-size:.4em;margin-left:4px}
+.lbl{margin:2px 0 18px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.stats div{border-top:2px solid var(--ink);padding-top:8px}
+.stats dt{font-size:13px;color:var(--mut)}.stats dd{margin:0;font:600 20px/1.2 "Inter Tight",sans-serif}
+.stats .warn dd{color:var(--red)}
+.today{border-top:1px solid var(--line);padding-top:18px}
+.thead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;color:var(--mut);margin:0}
+.nav{display:flex;gap:6px}
+button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.icon{width:44px;padding:0;font-size:20px}
+button.pri{background:var(--ink);color:var(--card);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.today h3{margin:10px 0 12px;font-size:22px}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.task b{display:block;font-size:13px;font-weight:600;color:var(--mut)}
+input[type=checkbox]{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red);cursor:pointer}
+.task:has(input:checked) span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--red)}
+.fields{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;margin-top:14px}
+label.f{font-size:13px;color:var(--mut);display:grid;gap:4px}
+input[type=number],input[type=date],input[type=url],input[type=search],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.fields .wide{grid-column:1/-1}
+.strips{display:grid;gap:6px}
+.strip{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid transparent;border-radius:12px;padding:10px 14px;text-align:left;min-height:56px;width:100%}
+.strip.sel{border-color:var(--ink)}
+.strip .n{font:700 15px "Inter Tight",sans-serif;color:var(--mut)}
+.strip .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .p{font-size:13px;color:var(--mut)}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots i{flex:1;height:8px;border-radius:2px;background:var(--trk);max-width:34px}
+.dots i.h{background:var(--mut)}.dots i.d{background:var(--ink)}.dots i.now{outline:2px solid var(--red);outline-offset:1px}
+.pc{font:600 15px "Inter Tight",sans-serif;min-width:3.2em;text-align:right}
+.phase{font-size:13px;color:var(--mut);margin:10px 0 2px 2px}.phase:first-child{margin-top:0}
+.goal{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.days{display:grid;gap:8px}
+details.day{background:var(--card);border-radius:12px}
+details.day summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;cursor:pointer;min-height:56px}
+details.day summary::-webkit-details-marker{display:none}
+details.day.now{box-shadow:inset 4px 0 0 var(--red)}
+.ck{display:flex;gap:6px}
+.dn{font-size:13px;color:var(--mut)}.dt{font-weight:600}
+.done .dt{text-decoration:line-through;text-decoration-color:var(--red)}
+.body{padding:0 16px 16px;display:grid;gap:4px}
+.body p{margin:0}.body b{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.alt{background:var(--alt);color:var(--altink)}
+.alt .goal,.alt .mut{color:#a3adb5}
+.routine{display:grid;gap:8px;margin-top:14px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px;align-items:center}
+.bar{height:34px;border-radius:6px;background:#2b3035;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#eef1f3}
+.bar.r i{background:var(--red)}
+.bar span{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;color:#0b0c0d;white-space:nowrap}
+.rrow em{font-style:normal;font-size:14px;color:#a3adb5;text-align:right}
+ol.acc{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+ol.acc b{display:block;font-family:"Inter Tight",sans-serif;font-size:17px}
+ol.acc span{color:#a3adb5;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td a{font-weight:600}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+@media(max-width:760px){.set{grid-template-columns:minmax(0,1fr)}}
+.set textarea{background:#1f2327;color:#eef1f3;border-color:#33393f}
+.set input[type=date]{background:#1f2327;color:#eef1f3;border-color:#33393f;max-width:240px;color-scheme:dark}
+.set button{background:#1f2327;color:#eef1f3;border-color:#33393f}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.msg{font-size:14px;color:#a3adb5;min-height:1.4em;margin:8px 0 0}
+footer{padding:18px max(5vw,16px) 32px;font-size:13px;color:#a3adb5;background:var(--alt)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(14px + 6em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stats dd{font-size:17px}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.dots i,.bar i{transition:background .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1>Cyber security journey</h1>
+  <p class="sub">12 weeks from zero to a job-ready SOC analyst. Four focused hours a day, six days a week, plus a review day. Every day has three jobs: learn it, lab it, write it up.</p>
+  <p id="sync" class="sync">Saving on this device</p>
+</div></header>
+
+<main>
+<section class="band hero"><div class="wrap grid">
+  <div class="readout">
+    <div class="big"><span id="pct">0</span><small>%</small></div>
+    <p class="lbl">of the plan complete</p>
+    <dl class="stats">
+      <div><dt>Plan day</dt><dd id="s-day">1 of 84</dd></div>
+      <div><dt>Hours logged</dt><dd id="s-hrs">0 / 312</dd></div>
+      <div id="s-pace-w"><dt>Pace</dt><dd id="s-pace">On track</dd></div>
+    </dl>
+    <article class="today" id="today"></article>
+  </div>
+  <div class="strips" id="strips" aria-label="Weeks"></div>
+</div></section>
+
+<section class="band" id="week" style="padding-top:0"><div class="wrap">
+  <h2 id="w-title">Week</h2>
+  <p class="goal" id="w-goal"></p>
+  <div class="days" id="w-days"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap cols">
+  <div>
+    <h2>Your daily four hours</h2>
+    <p class="mut" style="margin:0">The same shape every study day. Review days are two hours.</p>
+    <div class="routine" id="routine"></div>
+  </div>
+  <div>
+    <h2>How to learn faster</h2>
+    <ol class="acc" id="acc"></ol>
+  </div>
+</div></section>
+
+<section class="band" id="resources"><div class="wrap">
+  <h2>Resources</h2>
+  <p class="goal">Free unless marked. Prices change; check before paying. Practise attacks only on your own lab or platforms built for it.</p>
+  <div class="filters" id="filters"></div>
+  <div class="scroll"><table class="stack" id="res"><thead><tr><th>Resource</th><th>Cost</th><th>Why use it</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="settings"><div class="wrap set">
+  <div>
+    <h2>Start date</h2>
+    <p class="mut" style="margin:0">Day 1 of the plan. Set it once; the tracker works out which day you are on.</p>
+    <div class="row"><input type="date" id="start" aria-label="Start date"></div>
+    <p class="msg" id="start-msg"></p>
+  </div>
+  <div>
+    <h2>Backup</h2>
+    <p class="mut" style="margin:0">Copy your progress as text, or paste a backup to restore it.</p>
+    <textarea id="bk" aria-label="Backup text" placeholder="Paste a backup here to restore it"></textarea>
+    <div class="row"><button id="bk-copy">Copy backup</button><button id="bk-load">Restore from text</button></div>
+    <p class="msg" id="bk-msg"></p>
+  </div>
+</div></section>
+</main>
+<footer>Plan, notes templates and resources also live in the repository as Markdown.</footer>
+
+<script src="plan.js"></script>
+<script>
+{
+const W = PLAN.weeks, F = [["l","Learn"],["b","Lab"],["o","Write-up"]];
+const days = [];
+W.forEach((w, wi) => w.days.forEach((d, di) => days.push({ ...d, id: `w${wi+1}d${di+1}`, wi, di, n: days.length })));
+const N = days.length, TARGET = days.reduce((a, d) => a + (d.review ? 2 : 4), 0);
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+
+let S = {}, set = { start: null }, focus = 0, wsel = 0;
+const LS = "csj-tracker-v1";
+try { const j = JSON.parse(localStorage.getItem(LS) || "{}"); S = j.S || {}; set = { ...set, ...(j.set || {}) }; } catch (e) {}
+const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify({ S, set })); } catch (e) {} };
+
+const rec = id => S[id] || {};
+const isDone = id => { const r = rec(id); return !!(r.l && r.b && r.o); };
+const part = id => { const r = rec(id); return !!(r.l || r.b || r.o || r.h); };
+const todayIdx = () => { if (!set.start) return 0; return Math.round((parse(ymd(new Date())) - parse(set.start)) / 864e5); };
+
+/* sync */
+let db = null, uid = null, live = false;
+const timers = new Map(), busy = new Set(), again = new Set(), dirty = new Set();
+const status = (t, ok) => { const e = $("sync"); e.textContent = t; e.classList.toggle("ok", !!ok); };
+async function put(id) {
+  if (!live) { dirty.add(id); return; }
+  if (busy.has(id)) { again.add(id); return; }
+  busy.add(id);
+  try { await db.collection("data/users/" + uid).doc(id).set(id === "settings" ? { ...set } : { ...rec(id) }); }
+  catch (e) { status("Couldn't save to your account; kept on this device"); }
+  busy.delete(id);
+  if (again.delete(id)) put(id);
+}
+const queue = id => { clearTimeout(timers.get(id)); timers.set(id, setTimeout(() => { timers.delete(id); put(id); }, 600)); };
+function edit(id, f, v) {
+  if (!set.start) { set.start = ymd(new Date()); queue("settings"); $("start").value = set.start; focus = 0; }
+  S[id] = { ...rec(id), [f]: v, at: Date.now() };
+  saveLocal(); queue(id); refresh();
+}
+
+/* render */
+function taskHTML(d, ctx) {
+  return F.map(([f, name]) => `<label class="task" for="${ctx}-${d.id}-${f}"><input type="checkbox" id="${ctx}-${d.id}-${f}" data-id="${d.id}" data-f="${f}"><div><b>${name}</b><span>${esc(d[{l:"learn",b:"lab",o:"out"}[f]])}</span></div></label>`).join("");
+}
+function fieldsHTML(d, ctx) {
+  return `<div class="fields">
+    <label class="f" for="${ctx}-${d.id}-h">Hours<input type="number" min="0" max="16" step="0.25" inputmode="decimal" id="${ctx}-${d.id}-h" data-id="${d.id}" data-f="h"></label>
+    <label class="f" for="${ctx}-${d.id}-u">Evidence link (GitHub, write-up)<input type="url" id="${ctx}-${d.id}-u" data-id="${d.id}" data-f="u" placeholder="https://github.com/…"></label>
+    <label class="f wide" for="${ctx}-${d.id}-n">Notes: what clicked, what didn't<textarea id="${ctx}-${d.id}-n" data-id="${d.id}" data-f="n"></textarea></label></div>`;
+}
+function renderToday() {
+  const d = days[focus], w = W[d.wi], t = todayIdx();
+  const when = focus === t ? "Today" : focus < t ? "Earlier" : "Ahead";
+  $("today").innerHTML = `<div class="thead"><p class="tag">${when} · Week ${d.wi+1}, day ${d.di+1} · ${esc(w.title)}</p>
+    <div class="nav"><button class="icon" id="t-prev" aria-label="Previous day">‹</button><button id="t-now">Today</button><button class="icon" id="t-next" aria-label="Next day">›</button></div></div>
+    <h3>Day ${d.n+1}: ${esc(d.t)}</h3>${taskHTML(d, "t")}${fieldsHTML(d, "t")}`;
+}
+function renderStrips() {
+  const t = todayIdx(); let html = "", ph = "";
+  W.forEach((w, wi) => {
+    if (w.phase !== ph) { ph = w.phase; html += `<p class="phase">${esc(ph)}</p>`; }
+    const ds = days.filter(d => d.wi === wi), dn = ds.filter(d => isDone(d.id)).length;
+    html += `<button class="strip${wi === wsel ? " sel" : ""}" data-w="${wi}" aria-label="Week ${wi+1}: ${esc(w.title)}, ${dn} of 7 days done">
+      <span class="n">W${wi+1}</span><span><span class="t">${esc(w.title)}</span><span class="dots">${ds.map(d => `<i class="${isDone(d.id) ? "d" : part(d.id) ? "h" : ""}${d.n === t ? " now" : ""}"></i>`).join("")}</span></span>
+      <span class="pc">${Math.round(dn / 7 * 100)}%</span></button>`;
+  });
+  $("strips").innerHTML = html;
+}
+function renderWeek() {
+  const w = W[wsel], t = todayIdx();
+  $("w-title").textContent = `Week ${wsel+1}: ${w.title}`;
+  $("w-goal").textContent = `${w.phase}. Goal: ${w.goal}`;
+  $("w-days").innerHTML = days.filter(d => d.wi === wsel).map(d => `<details class="day${d.n === t ? " now" : ""}" data-day="${d.id}">
+    <summary><span class="ck">${F.map(([f, name]) => `<input type="checkbox" id="w-${d.id}-${f}s" data-id="${d.id}" data-f="${f}" aria-label="${name} done">`).join("")}</span>
+    <span><span class="dn">Day ${d.n+1}${d.review ? " · review" : ""}</span><br><span class="dt">${esc(d.t)}</span></span><span class="dn" data-hrs="${d.id}"></span></summary>
+    <div class="body">${taskHTML(d, "w")}${fieldsHTML(d, "w")}</div></details>`).join("");
+}
+function paint() {
+  const a = document.activeElement;
+  document.querySelectorAll("[data-id][data-f]").forEach(e => {
+    if (e === a) return;
+    const v = rec(e.dataset.id)[e.dataset.f];
+    if (e.type === "checkbox") e.checked = !!v; else if (e.value !== String(v ?? "")) e.value = v ?? "";
+  });
+  document.querySelectorAll("[data-day]").forEach(e => e.classList.toggle("done", isDone(e.dataset.day)));
+  document.querySelectorAll("[data-hrs]").forEach(e => { const h = rec(e.dataset.hrs).h; e.textContent = h ? `${h} h` : ""; });
+  const done = days.filter(d => isDone(d.id)).length, t = todayIdx();
+  const hrs = days.reduce((s, d) => s + (Number(rec(d.id).h) || 0), 0);
+  $("pct").textContent = Math.round(done / N * 100);
+  $("s-day").textContent = !set.start ? "Not started" : t < 0 ? `Starts in ${-t} d` : t >= N ? "Plan finished" : `${t+1} of ${N}`;
+  $("s-hrs").textContent = `${Math.round(hrs * 10) / 10} / ${TARGET}`;
+  const behind = Math.min(Math.max(t, 0), N) - done;
+  $("s-pace").textContent = !set.start || t < 0 ? "Not started" : behind > 0 ? `${behind} day${behind > 1 ? "s" : ""} behind` : behind < 0 ? `${-behind} ahead` : "On track";
+  $("s-pace-w").classList.toggle("warn", behind > 0 && set.start && t >= 0);
+}
+function refresh() { renderStrips(); paint(); }
+function all() { focus = Math.min(Math.max(focus, 0), N - 1); renderToday(); renderStrips(); renderWeek(); paint(); }
+
+/* static sections */
+const R = [["Concepts: one video or chapter, notes as you go", 60], ["Labs: hands on keyboard", 120], ["Write-up pushed to GitHub", 30], ["Anki flashcards", 15], ["Plan tomorrow, log hours here", 15]];
+$("routine").innerHTML = R.map(([t, m], i) => `<div class="rrow"><div class="bar${i === 1 ? " r" : ""}"><i style="width:${m / 120 * 100}%"></i><span${i === 1 ? ' style="color:#fff"' : ""}>${t}</span></div><em>${m} min</em></div>`).join("");
+$("acc").innerHTML = PLAN.accelerators.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
+const cats = ["All", ...new Set(PLAN.resources.map(r => r.cat))];
+let cat = "All";
+function renderRes() {
+  $("filters").innerHTML = cats.map(c => `<button data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}</button>`).join("");
+  $("res").tBodies[0].innerHTML = PLAN.resources.filter(r => cat === "All" || r.cat === cat).map(r => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></td><td>${esc(r.cost)}</td><td>${esc(r.why)}</td></tr>`).join("");
+}
+renderRes();
+
+/* events */
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.dataset.id && el.dataset.f) {
+    if (el.type === "checkbox") { edit(el.dataset.id, el.dataset.f, el.checked); paint(); }
+    else if (el.dataset.f === "h") { const n = Math.max(0, Math.min(16, Number(el.value) || 0)); edit(el.dataset.id, "h", n || null); }
+  }
+});
+document.addEventListener("input", e => { const el = e.target; if (el.dataset.id && (el.dataset.f === "n" || el.dataset.f === "u")) edit(el.dataset.id, el.dataset.f, el.value); });
+document.addEventListener("focusout", e => { if (e.target.dataset?.id) paint(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "t-prev") { focus--; all(); }
+  else if (b.id === "t-next") { focus++; all(); }
+  else if (b.id === "t-now") { focus = todayIdx(); wsel = days[Math.min(Math.max(focus, 0), N - 1)].wi; all(); }
+  else if (b.dataset.w) { wsel = +b.dataset.w; renderStrips(); renderWeek(); paint(); $("week").scrollIntoView({ block: "start" }); }
+  else if (b.dataset.cat) { cat = b.dataset.cat; renderRes(); }
+  else if (b.id === "bk-copy") {
+    const txt = JSON.stringify({ v: 1, set, S });
+    $("bk").value = txt;
+    navigator.clipboard?.writeText(txt).then(() => $("bk-msg").textContent = "Copied. Keep it somewhere safe.", () => $("bk-msg").textContent = "Copy blocked: select the text above and copy it.");
+  }
+  else if (b.id === "bk-load") {
+    try {
+      const j = JSON.parse($("bk").value);
+      if (!j || typeof j.S !== "object") throw 0;
+      const ids = new Set(days.map(d => d.id));
+      Object.entries(j.S).forEach(([id, r]) => { if (ids.has(id) && r && typeof r === "object") { S[id] = r; queue(id); } });
+      if (j.set?.start && /^\d{4}-\d{2}-\d{2}$/.test(j.set.start)) { set.start = j.set.start; queue("settings"); }
+      saveLocal(); $("start").value = set.start || ""; focus = todayIdx(); all();
+      $("bk-msg").textContent = "Backup restored.";
+    } catch (err) { $("bk-msg").textContent = "That text isn't a backup from this tracker."; }
+  }
+});
+$("start").addEventListener("change", e => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) return;
+  set.start = e.target.value; saveLocal(); queue("settings");
+  focus = todayIdx(); wsel = days[Math.min(Math.max(focus, 0), N - 1)].wi; all();
+  $("start-msg").textContent = `Day 1 is ${parse(set.start).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`;
+});
+addEventListener("claude:export", e => e.detail.setRows("#res", days.map(d => ({ Day: d.n + 1, Week: d.wi + 1, Topic: d.t, Learn: d.learn, Lab: d.lab, "Write-up": d.out, "Learn done": rec(d.id).l ? "yes" : "no", "Lab done": rec(d.id).b ? "yes" : "no", "Write-up done": rec(d.id).o ? "yes" : "no", Hours: rec(d.id).h || "", Notes: rec(d.id).n || "", Evidence: rec(d.id).u || "" }))));
+
+/* boot */
+$("start").value = set.start || "";
+focus = todayIdx(); wsel = days[Math.min(Math.max(focus, 0), N - 1)].wi; all();
+
+(async () => {
+  if (!window.claude?.use) return;
+  try {
+    const [d, u] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!d || !u) return;
+    const id = await u.id(); if (!id) return;
+    db = d; uid = id; status("Connecting to your account…");
+    const tm = setTimeout(() => status("Your account can't be reached yet; saving on this device"), 10000);
+    db.collection("data/users/" + uid).onSnapshot(s => {
+      s.docs.forEach(doc => {
+        if (timers.has(doc.id) || busy.has(doc.id)) return;
+        if (doc.id === "settings") set = { ...set, ...doc.data() };
+        else S[doc.id] = { ...doc.data() };
+      });
+      saveLocal();
+      const prevW = wsel; if (!live && !s.metadata.fromCache) { focus = todayIdx(); wsel = days[Math.min(Math.max(focus, 0), N - 1)].wi; }
+      $("start").value = set.start || "";
+      if (prevW !== wsel) all(); else { renderStrips(); paint(); }
+      if (!s.metadata.fromCache && !live) {
+        clearTimeout(tm); live = true; status("Synced to your account", true);
+        const have = new Set(s.docs.map(x => x.id));
+        Object.keys(S).forEach(k => { if (!have.has(k)) dirty.add(k); });
+        if (set.start && !have.has("settings")) dirty.add("settings");
+        dirty.forEach(k => put(k)); dirty.clear();
+      }
+    }, () => { clearTimeout(tm); status("Sync unavailable; saving on this device"); });
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
